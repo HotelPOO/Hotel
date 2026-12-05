@@ -7,16 +7,16 @@ O objetivo da aplicação é unificar a gestão de usuários, o controle de disp
 
 ## 🎯 Principais Funcionalidades &amp; Arquitetura
 
-* **Gerenciamento de Usuários:**
+* **Gerenciamento de Usuários (RF01):**
 Estrutura de usuários baseada na classe abstrata `Pessoa` com herança para `Hospede`, `Funcionario` e `Gerente`, oferecendo CRUD completo em vetor de objetos e controle de acesso restrito ao perfil de gerente.
 
-* **Acomodações e Tarifação Dinâmica:**
+* **Acomodações e Tarifação Dinâmica (RF02):**
 Hierarquia de acomodações (`QuartoStandard`, `QuartoPremium`, `SuiteMaster` e `ChaleFamiliar`) utilizando polimorfismo para o cálculo de diárias, taxas de serviço, diárias adicionais e contratos via interfaces `Reservavel` e `Taxavel`.
 
-* **Fluxo de Reservas & Check-in/Check-out:**
+* **Fluxo de Reservas & Check-in/Check-out (RF03):**
 Controle completo do ciclo de reservas em vetor com validação de disponibilidade por período, efetivação de check-in/check-out e faturamento consolidado.
 
-* **Interface Gráfica (GUI):**
+* **Interface Gráfica (GUI) (RF04):**
 Telas e formulários interativos em Java para operações da recepção e gerência.
 
 
@@ -32,4 +32,5 @@ Telas e formulários interativos em Java para operações da recepção e gerên
 * **Eduardo Melo de Lima** — Módulo RF03 & RF04 (Fluxo de Reservas e Interface Gráfica GUI)
 
 **Orientador:** Prof. Fernando Antonio Mota Trinta
+
 **Instituição:** Universidade Federal do Ceará (UFC)
