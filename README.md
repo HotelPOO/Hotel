@@ -3,7 +3,6 @@
 O **Hotel** é um sistema desktop em Java GUI voltado para a administração de estabelecimentos hoteleiros e resorts.
 O objetivo da aplicação é unificar a gestão de usuários, o controle de disponibilidade de acomodações, o fluxo de reservas e o faturamento dinâmico de check-out em uma única plataforma visual.
 
----
 
 ## 🎯 Principais Funcionalidades &amp; Arquitetura
 
