@@ -1,14 +1,16 @@
-package hotel.controller;
+package hotel.service;
 
 import hotel.exception.CapacidadeExcedidaException;
 import hotel.exception.QuartoOcupadoException;
-import hotel.model.acomodacao.Acomodacao;
+import hotel.model.Acomodacao;
+import java.io.*;
+
 
 public class GerenciadorAcomodacoes {
 
     private Acomodacao[] acomodacoes;
     private int quantidade;
-
+    private static final String ARQUIVO_DADOS = "dados/acomodacoes.dat";
     // capacidade para até 30 quartos
     public GerenciadorAcomodacoes() {
         this(30);
@@ -18,6 +20,7 @@ public class GerenciadorAcomodacoes {
     public GerenciadorAcomodacoes(int capacidadeMaxima) {
         this.acomodacoes = new Acomodacao[capacidadeMaxima];
         this.quantidade = 0;
+        carregarDados();
     }
 
     // Cadastra uma nova acomodação no vetor (impede número duplicado e vetor cheio)
@@ -30,6 +33,7 @@ public class GerenciadorAcomodacoes {
         }
         this.acomodacoes[this.quantidade] = nova;
         this.quantidade++;
+        salvarDados();
         return true;
     }
 
@@ -76,6 +80,7 @@ public class GerenciadorAcomodacoes {
         Acomodacao quarto = buscarPorNumero(numero);
         if (quarto != null && novoValorBase > 0) {
             quarto.setValorBase(novoValorBase);
+            salvarDados();
             return true;
         }
         return false;
@@ -94,6 +99,7 @@ public class GerenciadorAcomodacoes {
                 }
                 this.acomodacoes[this.quantidade - 1] = null;
                 this.quantidade--;
+                salvarDados();
                 return true;
             }
         }
@@ -106,6 +112,7 @@ public class GerenciadorAcomodacoes {
         Acomodacao quarto = buscarPorNumero(numeroQuarto);
         if (quarto != null) {
             quarto.reservar(quantidadeHospedes);
+            salvarDados();
         }
     }
 
@@ -115,6 +122,7 @@ public class GerenciadorAcomodacoes {
         if (quarto != null && quarto.isOcupado() && quantidadeDias > 0) {
             double valorTotal = quarto.calcularValorTotalEstadia(quantidadeDias);
             quarto.liberar();
+            salvarDados();
             return valorTotal;
         }
         return 0.0;
@@ -122,5 +130,35 @@ public class GerenciadorAcomodacoes {
 
     public int getQuantidade() {
         return quantidade;
+    }
+    private void salvarDados() {
+        File arquivo = new File(ARQUIVO_DADOS);
+        if (arquivo.getParentFile() != null) {
+            arquivo.getParentFile().mkdirs();
+        }
+
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(arquivo))) {
+            oos.writeObject(listarTodas());
+        } catch (IOException e) {
+            System.err.println("Erro ao gravar acomodações: " + e.getMessage());
+        }
+    }
+
+    private void carregarDados() {
+        File arquivo = new File(ARQUIVO_DADOS);
+        if (!arquivo.exists()) {
+            return;
+        }
+
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(arquivo))) {
+            Acomodacao[] salvas = (Acomodacao[]) ois.readObject();
+            int limite = Math.min(salvas.length, this.acomodacoes.length);
+            for (int i = 0; i < limite; i++) {
+                this.acomodacoes[i] = salvas[i];
+            }
+            this.quantidade = limite;
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("Erro ao carregar acomodações: " + e.getMessage());
+        }
     }
 }
