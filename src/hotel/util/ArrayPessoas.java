@@ -57,4 +57,56 @@ public class ArrayPessoas implements Serializable {
         return elementos[i];
     }
 
+    public boolean remover(int index) {
+        if (index < 0 || index >= quantidade) {
+            return false;
+        }
+
+        // Desloca elementos para a esquerda para preencher a lacuna
+        for (int i = index; i < qunatidade -1; i++) {
+            elementos[i] = elementos[i + 1];
+        }
+        elementos[quantidade - 1] = null;
+        quantidade--;
+
+        // Encolhimento inteligente: se a ocupação cair para 25% ou menos, reduz pela metade
+        if (quantidade > 0 && quantidade <= elementos.length / 4 && elementos.length / 2 >= CAPACIDADE_PADRAO) {
+            encolher();
+        }
+
+        return true;
+    }
+
+    public int getQuantidade() {
+        return quantidade;
+    }
+
+    public int getCapacidadeAtual() {
+        return elementos.length;
+    }
+
+    public Pessoa[] toArray() {
+        Pessoa[] copia = new Pessoa[quantidade];
+        System.arraycopy(elementos, 0, copia, 0, quantidade);
+        return copia;
+    }
+
+    // --- PERSISTENCIA EM ARQUIVO (SERIALIZACAO) ---
+
+    public void salvarEmArquivo(String caminhoArquivo) throws IOException {
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(caminhoArquivo))) {
+            out.writeObject(this);
+        }
+    }
+
+    public static ArrayPessoas carregarDeArquivo(String caminhoArquivo) throws IOException, ClassNotFoundException {
+        File arq = new File(caminhoArquivo);
+        if (!arq.exists()) {
+            return new ArrayPessoas();
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(arq))) {
+            return (ArrayPessoas) in.readObject();
+        }
+    }
+
 }
