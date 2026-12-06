@@ -3,6 +3,9 @@ package hotel.util;
 import hotel.model.pessoa.Pessoa;
 import java.io.*;
 
+/**
+ * Estrutura de dados customizada para encapsular o vetor nativo de Pessoa[].
+ */
 public class ArrayPessoas implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -94,7 +97,11 @@ public class ArrayPessoas implements Serializable {
     // --- PERSISTENCIA EM ARQUIVO (SERIALIZACAO) ---
 
     public void salvarEmArquivo(String caminhoArquivo) throws IOException {
-        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(caminhoArquivo))) {
+        File arq = new File(caminhoArquivo);
+        if (arq.getParentFile() != null) {
+            arq.getParentFile().mkdirs();
+        }
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(arq))) {
             out.writeObject(this);
         }
     }
