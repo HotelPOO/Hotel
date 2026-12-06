@@ -54,7 +54,7 @@ public class Hospede extends Pessoa {
             "  E-mail: %s\n" +
             "  Telefone: %s\n" +
             "  Endereço: %s\n",
-            codigoHospede, getNome(), getCpf(), emailStr, telStr, endStr
+                codigoHospede, getNome(), getCpf(), emailStr, telStr, endStr
         );
     }
 }
