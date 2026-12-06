@@ -1,4 +1,4 @@
-package hotel.model;
+package hotel.model.acomodacao;
 
 import hotel.exception.CapacidadeExcedidaException;
 import hotel.exception.QuartoOcupadoException;
@@ -6,7 +6,7 @@ import hotel.interfaces.Reservavel;
 import hotel.interfaces.Taxavel;
 import java.io.Serializable;
 
-public abstract class Acomodacao implements Reservavel, Taxavel,Serializable {
+public abstract class Acomodacao implements Reservavel, Taxavel, Serializable {
     private static final long serialVersionUID = 1L;
     private int numero;
     private int capacidadeMaxima;

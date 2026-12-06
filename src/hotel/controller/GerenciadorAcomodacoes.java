@@ -2,7 +2,7 @@ package hotel.service;
 
 import hotel.exception.CapacidadeExcedidaException;
 import hotel.exception.QuartoOcupadoException;
-import hotel.model.Acomodacao;
+import hotel.model.acomodacao.Acomodacao;
 import java.io.*;
 
 
