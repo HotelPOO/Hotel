@@ -1,4 +1,4 @@
-package hotel.service;
+package hotel.controller;
 
 import hotel.exception.CapacidadeExcedidaException;
 import hotel.exception.QuartoOcupadoException;
@@ -106,8 +106,10 @@ public class GerenciadorAcomodacoes {
         return false;
     }
 
-    // CHECK-IN: Ocupa o quarto e valida capacidade/disponibilidade
-    public void realizarCheckIn(int numeroQuarto, int quantidadeHospedes)
+    /* CHECK-IN: Ocupa o quarto e valida capacidade/disponibilidade
+     *  Responsabilidade física do quarto no check-in (chamado pelo GerenciadorReservas)
+     */
+    public void ocuparQuarto(int numeroQuarto, int quantidadeHospedes)
             throws QuartoOcupadoException, CapacidadeExcedidaException {
         Acomodacao quarto = buscarPorNumero(numeroQuarto);
         if (quarto != null) {
@@ -116,21 +118,21 @@ public class GerenciadorAcomodacoes {
         }
     }
 
-    //  CHECK-OUT: Calcula o valor total polimórfico + imposto e libera o quarto
-    public double realizarCheckOut(int numeroQuarto, int quantidadeDias) {
+    /* CHECK-OUT: Calcula o valor total polimórfico + imposto e libera o quarto
+     *  Responsabilidade física do quarto no check-in (chamado pelo GerenciadorReservas)
+     */
+    public void liberarQuarto(int numeroQuarto) {
         Acomodacao quarto = buscarPorNumero(numeroQuarto);
-        if (quarto != null && quarto.isOcupado() && quantidadeDias > 0) {
-            double valorTotal = quarto.calcularValorTotalEstadia(quantidadeDias);
+        if (quarto != null) {
             quarto.liberar();
             salvarDados();
-            return valorTotal;
         }
-        return 0.0;
     }
 
     public int getQuantidade() {
         return quantidade;
     }
+
     private void salvarDados() {
         File arquivo = new File(ARQUIVO_DADOS);
         if (arquivo.getParentFile() != null) {
