@@ -5,6 +5,7 @@ package hotel.model.pessoa;
  * Herda os atributos básicos de Pessoa e adiciona dados específicos de hospedagem.
  */
 public class Hospede extends Pessoa {
+    private static final long serialVersionUID = 1L;
 
     private int codigoHospede;
     private String endereco;

@@ -1,10 +1,14 @@
 package hotel.model.pessoa;
 
+import java.io.Serializable;
+
 /**
  * Classe abstrata base para representar pessoas no sistema.
  * Serve como molde para Hospede, Fincopnário e Gerente.
  */
-public abstract class Pessoa {
+public abstract class Pessoa implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String nome;
     private String cpf;
     private String email;

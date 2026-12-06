@@ -8,6 +8,7 @@ import hotel.util.CriptografiaUtil;
  * matrícula e dados salariais.
  */
 public class Funcionario extends Pessoa {
+    private static final long serialVersionUID = 1L;
 
     private String matricula;
     private String login;

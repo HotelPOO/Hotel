@@ -6,6 +6,7 @@ package hotel.model.pessoa;
  * adicionando seotr de responsabilidade e bonificação salarial.
  */
 public class Gerente extends Funcionario {
+    private static final long serialVersionUID = 1L;
 
     private String setor;
     provate double bonificacao;
