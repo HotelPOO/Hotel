@@ -1,8 +1,8 @@
-package hotel.service;
+package hotel.controller;
 
 import hotel.exception.CapacidadeExcedidaException;
 import hotel.exception.QuartoOcupadoException;
-import hotel.model.Acomodacao;
+import hotel.model.acomodacao.Acomodacao;
 
 public class GerenciadorAcomodacoes {
 

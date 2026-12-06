@@ -1,4 +1,4 @@
-package hotel.model;
+package hotel.model.acomodacao;
 
 public class QuartoPremium extends Acomodacao {
 

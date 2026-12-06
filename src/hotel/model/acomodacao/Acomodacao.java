@@ -1,4 +1,4 @@
-package hotel.model;
+package hotel.model.acomodacao;
 
 import hotel.exception.CapacidadeExcedidaException;
 import hotel.exception.QuartoOcupadoException;
