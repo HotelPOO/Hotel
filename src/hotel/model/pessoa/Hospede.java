@@ -11,7 +11,7 @@ public class Hospede extends Pessoa {
     private String endereco;
 
     // Construtor Padrão
-    public Hospede {}
+    public Hospede() {}
 
     // Construtor Essencial
     public Hospede(String nome, String cpf, int codigoHospede) {

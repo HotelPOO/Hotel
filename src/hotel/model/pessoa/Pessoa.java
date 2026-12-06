@@ -24,7 +24,7 @@ public abstract class Pessoa implements Serializable {
     }
 
     // Construtor Completo
-    public Pessoa(String nome, String email, String telefone) {
+    public Pessoa(String nome, String cpf, String email, String telefone) {
         this(nome, cpf);
         this.email = email;
         this.telefone = telefone;

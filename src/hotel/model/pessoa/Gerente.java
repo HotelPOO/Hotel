@@ -9,10 +9,10 @@ public class Gerente extends Funcionario {
     private static final long serialVersionUID = 1L;
 
     private String setor;
-    provate double bonificacao;
+    private double bonificacao;
 
     // Construtor Padrão
-    public Gerente {}
+    public Gerente() {}
 
     // Contrutor Essencial
     public Gerente(String nome, String cpf, String matricula, String login, String senha, double salario, String setor) {
@@ -59,16 +59,17 @@ public class Gerente extends Funcionario {
         String telStr = (getTelefone() != null && !getTelefone().isEmpty()) ? getTelefone() : "Não informado";
         String setorStr = (setor != null && !setor.isEmpty()) ? setor : "Geral";
         return String.format(
-            "GERENTE [Matrícula: %s | Setor: %s]\n" +
-            "  Nome: %s\n" +
-            "  CPF: %s\n" +
-            "  E-mail: %s\n" +
-            "  Telefone: %s\n" +
-            "  Login: %s\n" +
-            "  Salário Base: R$ %.2f\n" +
-            "  Bonificação: R$ %.2f" +
-            "  Salário Total: R$ %.2f",
+                "GERENTE [Matrícula: %s | Setor: %s]\n" +
+                        "  Nome: %s\n" +
+                        "  CPF: %s\n" +
+                        "  E-mail: %s\n" +
+                        "  Telefone: %s\n" +
+                        "  Login: %s\n" +
+                        "  Salário Base: R$ %.2f\n" +
+                        "  Bonificação: R$ %.2f" +
+                        "  Salário Total: R$ %.2f",
                 getMatricula(), setorStr, getNome(), getCpf(), emailStr, telStr, getLogin(), getSalario(), bonificacao, getSalarioTotal()
         );
+    }
 
 }

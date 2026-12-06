@@ -47,7 +47,7 @@ public class ArrayPessoas implements Serializable {
 
     public void adicionar(Pessoa pessoa) {
         if (quantidade == elementos.length) {
-            redimensionar();
+            redimencionar();
         }
         elementos[quantidade] = pessoa;
         quantidade++;
@@ -66,7 +66,7 @@ public class ArrayPessoas implements Serializable {
         }
 
         // Desloca elementos para a esquerda para preencher a lacuna
-        for (int i = index; i < qunatidade -1; i++) {
+        for (int i = index; i < quantidade -1; i++) {
             elementos[i] = elementos[i + 1];
         }
         elementos[quantidade - 1] = null;

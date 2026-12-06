@@ -19,7 +19,7 @@ public class Funcionario extends Pessoa {
     public Funcionario() {}
 
     // Construtor Essencial
-    public Funcionario(String nome, String cpf, String login, String senha, double salario) {
+    public Funcionario(String nome, String cpf, String matricula, String login, String senha, double salario) {
         super(nome, cpf);
         this.matricula = matricula;
         this.login = login;
@@ -71,7 +71,7 @@ public class Funcionario extends Pessoa {
      * Valida se as credenciais informadas coincidem com as do funcionário.
      */
     public boolean autenticar(String login, String senha) {
-        if (this.loin == null || this.senha == null) {
+        if (this.login == null || this.senha == null) {
             return false;
         }
         String senhaHash = CriptografiaUtil.hashSenha(senha);
