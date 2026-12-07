@@ -18,7 +18,7 @@ public class GerenciadorPessoas {
 
     private ArrayPessoas colecaoPessoas;
     private Pessoa usuarioLogado;
-    private static final String CAMINHO_ARQUIVO = "pessoa.dat";
+    private static final String CAMINHO_ARQUIVO = "dados/pessoa.dat";
 
     public GerenciadorPessoas() {
         this.usuarioLogado = null;
