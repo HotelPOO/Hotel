@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 /**
  * Classe abstrata base para representar pessoas no sistema.
- * Serve como molde para Hospede, Fincopnário e Gerente.
+ * Serve como molde para Hospede, Funcionário e Gerente.
  */
 public abstract class Pessoa implements Serializable {
     private static final long serialVersionUID = 1L;
